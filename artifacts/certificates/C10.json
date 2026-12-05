@@ -1,0 +1,33 @@
+{
+  "certificate_id": "C10",
+  "payload": {
+    "first_examples": {
+      "cube_root_square_or_digit_fail": {
+        "highest_failing_prime": 17,
+        "n": 325
+      },
+      "medium_prime_deficit": {
+        "highest_failing_prime": 7,
+        "n": 3479
+      },
+      "small_prime_deficit": {
+        "highest_failing_prime": 3,
+        "n": 4
+      },
+      "smoothness_p2_gt_2n": {
+        "highest_failing_prime": 7,
+        "n": 7
+      }
+    },
+    "mode_counts": {
+      "cube_root_square_or_digit_fail": 53,
+      "medium_prime_deficit": 2,
+      "small_prime_deficit": 3,
+      "smoothness_p2_gt_2n": 8116
+    },
+    "total_non_solutions": 8174
+  },
+  "sha256": "ef0782e8109c332acd8e06b8a518ac83c8c73370de842b0b6944cb3ee18b980b",
+  "summary": "Exhaustively classified all 8,174 non-solutions n=4..8177 before minimal k=3 witness n=8178.",
+  "title": "Carry-Deficit Failure Taxonomy Before Minimal k = 3 Witness"
+}

@@ -1,0 +1,45 @@
+{
+  "certificate_id": "C16",
+  "payload": {
+    "n210_carries": {
+      "11": 1,
+      "19": 1,
+      "2": 4,
+      "3": 3,
+      "5": 1,
+      "7": 1
+    },
+    "n2480_carries": {
+      "19": 2,
+      "2": 5,
+      "3": 4,
+      "31": 1,
+      "43": 1,
+      "5": 3
+    },
+    "n561_carries": {
+      "11": 1,
+      "17": 1,
+      "2": 4,
+      "3": 3,
+      "5": 1,
+      "7": 1
+    },
+    "n8178_carries": {
+      "109": 1,
+      "13": 1,
+      "17": 1,
+      "2": 10,
+      "29": 1,
+      "3": 5,
+      "37": 1,
+      "47": 1,
+      "5": 3,
+      "7": 2,
+      "73": 1
+    }
+  },
+  "sha256": "adabbc6094d9c4915e6cce571e690c9ee34a84eec5bb6129f485b3b0350eba09",
+  "summary": "Confirmed 100% numeric agreement between pure Lean 4.36 decide witnesses and exact Python carries.",
+  "title": "Cross-Validation With Lean 4.36 Ground Witnesses"
+}

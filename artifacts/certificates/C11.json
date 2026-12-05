@@ -1,0 +1,21 @@
+{
+  "certificate_id": "C11",
+  "payload": {
+    "M_k2": 12,
+    "M_k3": 144,
+    "M_k4_k5": 3600,
+    "crt_k4_witness": 118634399,
+    "crt_k5_witness": 147949199,
+    "k2_crt_solutions": [
+      44255
+    ],
+    "k3_crt_solutions": [
+      681551
+    ],
+    "t_limit_k2": 4000,
+    "t_limit_k3": 4800
+  },
+  "sha256": "aadad2c84114aaa01b6ae247d3fa6ab63ac6d6a0ffb0cce48e13bea6b198f061",
+  "summary": "Scanned n = t*M - 1 progressions up to k=5 (44255 for k=2; 681551 for k=3; 118634399 for k=4; 147949199 for k=5).",
+  "title": "CRT Congruence Progression Scan (n = tM - 1)"
+}

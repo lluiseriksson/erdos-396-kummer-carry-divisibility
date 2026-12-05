@@ -1,0 +1,103 @@
+{
+  "certificate_id": "C08",
+  "payload": {
+    "rows": [
+      {
+        "bigint_checked": true,
+        "max_prime": 67,
+        "n": 2480,
+        "prime_count": 8
+      },
+      {
+        "bigint_checked": true,
+        "max_prime": 79,
+        "n": 3478,
+        "prime_count": 8
+      },
+      {
+        "bigint_checked": false,
+        "max_prime": 109,
+        "n": 8177,
+        "prime_count": 9
+      },
+      {
+        "bigint_checked": false,
+        "max_prime": 73,
+        "n": 8178,
+        "prime_count": 9
+      },
+      {
+        "bigint_checked": false,
+        "max_prime": 137,
+        "n": 12194,
+        "prime_count": 8
+      },
+      {
+        "bigint_checked": false,
+        "max_prime": 139,
+        "n": 13066,
+        "prime_count": 9
+      },
+      {
+        "bigint_checked": false,
+        "max_prime": 157,
+        "n": 13975,
+        "prime_count": 9
+      },
+      {
+        "bigint_checked": false,
+        "max_prime": 167,
+        "n": 15198,
+        "prime_count": 9
+      },
+      {
+        "bigint_checked": false,
+        "max_prime": 157,
+        "n": 16171,
+        "prime_count": 10
+      },
+      {
+        "bigint_checked": false,
+        "max_prime": 167,
+        "n": 18370,
+        "prime_count": 9
+      },
+      {
+        "bigint_checked": false,
+        "max_prime": 173,
+        "n": 18685,
+        "prime_count": 9
+      },
+      {
+        "bigint_checked": false,
+        "max_prime": 163,
+        "n": 18746,
+        "prime_count": 10
+      },
+      {
+        "bigint_checked": false,
+        "max_prime": 191,
+        "n": 19293,
+        "prime_count": 9
+      }
+    ],
+    "solutions": [
+      2480,
+      3478,
+      8177,
+      8178,
+      12194,
+      13066,
+      13975,
+      15198,
+      16171,
+      18370,
+      18685,
+      18746,
+      19293
+    ]
+  },
+  "sha256": "5c829154a9f19bf27e03833ea33dd3272d99e5bf18a8e06b31017315ec38159c",
+  "summary": "Verified all k=2 solutions <= 20,000 including BigInt divisibility at minimal n=2480 and n=3478.",
+  "title": "Ground Witness Table for k = 2 (Up to 20,000)"
+}

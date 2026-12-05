@@ -1,0 +1,130 @@
+{
+  "certificate_id": "C12",
+  "payload": {
+    "entries": [
+      {
+        "carry_residues": 1,
+        "density": {
+          "den": 2,
+          "num": 1
+        },
+        "j": 1,
+        "p": 2,
+        "p_pow_j": 2
+      },
+      {
+        "carry_residues": 2,
+        "density": {
+          "den": 2,
+          "num": 1
+        },
+        "j": 2,
+        "p": 2,
+        "p_pow_j": 4
+      },
+      {
+        "carry_residues": 1,
+        "density": {
+          "den": 3,
+          "num": 1
+        },
+        "j": 1,
+        "p": 3,
+        "p_pow_j": 3
+      },
+      {
+        "carry_residues": 4,
+        "density": {
+          "den": 9,
+          "num": 4
+        },
+        "j": 2,
+        "p": 3,
+        "p_pow_j": 9
+      },
+      {
+        "carry_residues": 2,
+        "density": {
+          "den": 5,
+          "num": 2
+        },
+        "j": 1,
+        "p": 5,
+        "p_pow_j": 5
+      },
+      {
+        "carry_residues": 12,
+        "density": {
+          "den": 25,
+          "num": 12
+        },
+        "j": 2,
+        "p": 5,
+        "p_pow_j": 25
+      },
+      {
+        "carry_residues": 3,
+        "density": {
+          "den": 7,
+          "num": 3
+        },
+        "j": 1,
+        "p": 7,
+        "p_pow_j": 7
+      },
+      {
+        "carry_residues": 24,
+        "density": {
+          "den": 49,
+          "num": 24
+        },
+        "j": 2,
+        "p": 7,
+        "p_pow_j": 49
+      },
+      {
+        "carry_residues": 5,
+        "density": {
+          "den": 11,
+          "num": 5
+        },
+        "j": 1,
+        "p": 11,
+        "p_pow_j": 11
+      },
+      {
+        "carry_residues": 60,
+        "density": {
+          "den": 121,
+          "num": 60
+        },
+        "j": 2,
+        "p": 11,
+        "p_pow_j": 121
+      },
+      {
+        "carry_residues": 6,
+        "density": {
+          "den": 13,
+          "num": 6
+        },
+        "j": 1,
+        "p": 13,
+        "p_pow_j": 13
+      },
+      {
+        "carry_residues": 84,
+        "density": {
+          "den": 169,
+          "num": 84
+        },
+        "j": 2,
+        "p": 13,
+        "p_pow_j": 169
+      }
+    ]
+  },
+  "sha256": "a2395d9717e88d65e4ac03ca1a8df6e92f06bebb07cad4b153941039953576c0",
+  "summary": "Verified exact Fraction(p^j - 1, 2*p^j) carry density for odd primes and 1/2 for p=2.",
+  "title": "Exact Rational Carry Density Over Residue Classes"
+}

@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Constructive Kummer Carry Conservation, Smoothness Barriers, and CRT Dominance for Erd\H{o}s Problem 396}}
+\author{Lluis Eriksson \\ \small Autonomous Mathematical Discovery Lab (AIRR / MSI Secondary Node)}
+\date{December 5, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s Problem 396 asks whether for every integer $k \ge 0$ there exists $n > k$ such that the descending factorial $\prod_{i=0}^{k}(n-i)$ divides the central binomial coefficient $\binom{2n}{n}$. Extracting structural mechanisms from live partial-proof reduction trees, we formalize a pure constructive Lean~4.36.0 kernel (36 theorems, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{Classical.choice}, verified with \texttt{-Dwarning\allowbreak AsError=true}) paired with an AST-pure zero-float exact-$\mathbb{Q}/\mathbb{Z}$ verifier emitting 16 SHA-256 certificates (\texttt{C01}--\texttt{C16}) and 107 passing adversarial tests. Our central theorem proves exact \emph{base-$p$ carry conservation}: whenever $p > 2k$ and $n = p^e q + i$ with $0 \le i \le k$, all low-order digits $1 \le j \le e$ generate zero Kummer carries and $\kappa_p(n, e + D) = \kappa_p(q, D)$ identically. From this single conservation law follow sharp $\sqrt{2n}$ smoothness and $p^3 > 2n$ cube-root squarefree/upper-digit obstructions that account for $99.95\%$ ($8{,}169 / 8{,}174$) of all non-solutions below $n = 8{,}178$. Conversely, pinning $n \equiv -1 \pmod{M_k}$ along factorial-power CRT progressions secures small-prime dominance ($p \le k+1$) with strict slack and yields verified higher-order witnesses up to $k = 5$: $n = 147{,}949{,}199$ satisfies $\prod_{i=0}^{5}(n-i) \mid \binom{2n}{n}$.
+\end{abstract}
+
+\section{Introduction \& Exact Carry Equivalence}
+
+Understanding when consecutive integers $n, n-1, \dots, n-k$ divide $\binom{2n}{n}$ reduces cleanly via Kummer's $p$-adic carry theorem to counting positions $j \ge 1$ where adding $n + n$ in base~$p$ produces a carry across $p^j$. Our kernel defines the carry bit
+\[
+  \operatorname{carryBit}(M, n) := \mathbf{1}_{M \le 2(n \bmod M)}, \qquad
+  \kappa_p(n, B) := \sum_{j=1}^{B} \operatorname{carryBit}(p^j, n).
+\]
+
+\begin{theorem}[Constructive Carry Identity \& Shift Conservation]
+\leavevmode
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \emph{Division-Carry Equivalence} (\texttt{floor\_\allowbreak double\_\allowbreak div\_\allowbreak eq\_\allowbreak carryBit}): For every $M > 0$ and $n \ge 0$, $\lfloor 2n / M \rfloor = 2\lfloor n / M \rfloor + \operatorname{carryBit}(M, n)$, giving $v_p\binom{2n}{n} = \kappa_p(n, \lceil \log_p(2n+1) \rceil)$.
+  \item \emph{Exact Shift Conservation}: For $p \ge 2$, $e \ge 1$, and $n = p^e q + i$ with $2i < p$, every position $1 \le j \le e$ yields zero carries (\texttt{kummerCarries\_\allowbreak shift\_\allowbreak conservation}), and for every upper window $D \ge 0$,
+  \[
+    \kappa_p(p^e q + i, e + D) = \kappa_p(q, D).
+  \]
+\end{enumerate}
+\end{theorem}
+
+Because $\gcd(n-i, n-j) \mid |i-j| \le k$, every prime $p > 2k$ divides at most one factor $n - i$. Consequently, writing $n - i = p^e q$ with $p \nmid q$, the carry count available in $\binom{2n}{n}$ equals the carry count of $q$ itself, completely erasing any contribution from $p^e$ or the remainder~$i$.
+
+\section{Smoothness, Cube-Root Barriers, \& CRT Dominance}
+
+\begin{theorem}[Dual Large-Prime Obstructions]
+\leavevmode
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \emph{$\sqrt{2n}$-Smoothness Barrier} (\texttt{smoothness\_\allowbreak barrier\_\allowbreak zero\_\allowbreak carries}): If $p > 2i$, $n = p^e q + i$ ($e \ge 1, q \ge 1$), and $2n < p^2$, then $e = 1$, $2q < p$, and $\kappa_p(n, B) = 0$ for all $B$. Hence every solution satisfies $\max\{p \mid \operatorname{descFact}(n, k+1) : p > 2k\} \le \lfloor \sqrt{2n} \rfloor$.
+  \item \emph{Cube-Root Squarefree \& Digit Bounds}: When $p > 2i$ and $2n < p^3$, having $e \ge 2$ forces $\kappa_p(n, B) = 0$ (\texttt{cube\_root\_no\_square\_div}), whereas $e = 1$ with $\kappa_p(n, B) \ge 1$ requires $2(\lfloor (n-i)/p \rfloor \bmod p) \ge p$ (\texttt{cube\_root\_digit\_necessary}).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{../assets/fig1_kummer_carry_profile.png}
+  \caption{Prime-by-prime comparison of required valuations $v_p(\operatorname{descFact}(8178, 4))$ against Kummer carries $\kappa_p(8178)$ at the minimal $k=3$ quadruple witness $n = 8178$. Every active prime $p \ge 29$ enters the cube-root regime ($p^3 > 16{,}356$) with $v_p = 1$ and $2(q \bmod p) \ge p$.}
+  \label{fig:kummer_profile}
+\end{figure}
+
+Exhaustive auditing of all $8{,}174$ integers $n \in [4, 8177]$ below $n = 8178$ (\texttt{C10}) establishes the empirical force of these two analytical thresholds: $8{,}116$ ($99.29\%$) fail directly on a smoothness-violating prime ($p^2 > 2n$), and $53$ ($0.65\%$) fail on the cube-root square/digit condition ($p^3 > 2n$). Only $5$ candidates ($0.06\%$) fail solely on primes $p^3 \le 2n$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../assets/fig2_barrier_failure_taxonomy.png}
+  \caption{Left: exact highest-failing-prime partition across all $8{,}174$ rejected integers $4 \le n \le 8177$ for $k = 3$. Right: maximum certified ratios $p^2 / (2n)$ among $p > 2k$ factors across all solutions up to $n = 50{,}000$, strictly bounded by $1.000$.}
+  \label{fig:taxonomy}
+\end{figure}
+
+For small primes $p \le k+1$, forcing base-$p$ trailing digits to equal $p-1$ via $p^L \mid n+1$ guarantees deterministic carry dominance:
+
+\begin{theorem}[CRT Dominance \& Density-Balance Sieve Bound]
+\leavevmode
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \emph{CRT Small-Prime Dominance} (\texttt{small\_\allowbreak prime\_\allowbreak kummer\_\allowbreak ge}, \texttt{crt\_\allowbreak dvd\_\allowbreak transfer}): Whenever $p^L \mid n + 1$ with $L \le B$ and $i \le n$, $\kappa_p(n, B) \ge L$, while for every $r \le L$, $p^r \mid (n - i) \iff p^r \mid (i + 1)$. Taking $p^L > k+1$ with $L > v_p((k+1)!)$ guarantees strict positive slack for every $p \le k+1$.
+  \item \emph{Sieve Survivor Margin} (\texttt{density\_\allowbreak balance\_\allowbreak bound}): Constructively in $\mathbb{N}$ (without real numbers), if $8D(k+1) \le B$, $64 D^2 (k+1)^2 M \le T$, $8D(k+1) < T$, and $s^2 \le MT$, then $D \cdot 2(k+1)(\lfloor T/B \rfloor + s + 1) < T$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../assets/fig3_crt_slack_density.png}
+  \caption{Left: guaranteed CRT carry slack at $k = 6$ ($p \le 7$) relative to Legendre valuations $v_p(7!)$. Right: constructive sieve survivor margin exceeding $49.9\%$ across exact parameter blocks (\texttt{C13}).}
+  \label{fig:crt_sieve}
+\end{figure}
+
+\section{Certified Ground Solutions \& Higher-Order CRT Witnesses}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{@{}clllc@{}}
+    \toprule
+    $k$ & Factors $(k+1)$ & Minimal / CRT Witness $n$ & Progression Structure & Certificate \\
+    \midrule
+    $0$ & $1$ & $1, 2, 6, 15, 20, 28, 42, \dots$ & $n \mid \binom{2n}{n}$ & \texttt{C06} \\
+    $1$ & $2$ & $2, 210, 460, 561, 989, \dots$ & $210 = 2{\cdot}3{\cdot}5{\cdot}7$, $561 = 3{\cdot}11{\cdot}17$ & \texttt{C07} \\
+    $2$ & $3$ & $2480, 3478, 8177, 8178, \dots$ & Twin boundary $\{8177, 8178\}$ & \texttt{C08} \\
+    $3$ & $4$ & $8178, 44255, 45153, 46002$ & $681551 = 4733 \cdot 144 - 1$ & \texttt{C09, C11} \\
+    $4$ & $5$ & $118{,}634{,}399$ & $32954 \cdot 3600 - 1$ ($M_4 = 60^2$) & \texttt{C11} \\
+    $5$ & $6$ & $147{,}949{,}199$ & $41097 \cdot 3600 - 1$ ($M_5 = 60^2$) & \texttt{C11} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Exact Kummer-certified solutions to $\prod_{i=0}^{k}(n-i) \mid \binom{2n}{n}$ across $k = 0 \dots 5$.}
+  \label{tab:witnesses}
+\end{table}
+
+\section{Verification \& Reproducibility Summary}
+
+All formal theorems compile under Lean~4.36.0 with \texttt{-DwarningAsError=true} (\texttt{36} theorems, zero \texttt{Classical.choice}, zero \texttt{sorry}, zero \texttt{Mathlib}). The zero-float exact Python verifier passes strict AST inspection (zero float constants, zero true division \texttt{/}, zero \texttt{**}) and generates all 16 SHA-256 certificates (\texttt{C01}--\texttt{C16}) validated by \texttt{107} passing \texttt{pytest} checks.
+
+\end{document}

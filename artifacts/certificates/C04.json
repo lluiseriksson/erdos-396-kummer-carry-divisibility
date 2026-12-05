@@ -1,0 +1,67 @@
+{
+  "certificate_id": "C04",
+  "payload": {
+    "direct_barrier_zero_checks": 246,
+    "k_barriers": [
+      {
+        "k": 0,
+        "solution_count": 56,
+        "tightest_ratio_p2_over_2n": {
+          "den": 1,
+          "num": 1
+        },
+        "tightest_witness": {
+          "n": 2,
+          "p": 2,
+          "p_sq": 4,
+          "two_n": 4
+        }
+      },
+      {
+        "k": 1,
+        "solution_count": 18,
+        "tightest_ratio_p2_over_2n": {
+          "den": 62,
+          "num": 61
+        },
+        "tightest_witness": {
+          "n": 1891,
+          "p": 61,
+          "p_sq": 3721,
+          "two_n": 3782
+        }
+      },
+      {
+        "k": 2,
+        "solution_count": 13,
+        "tightest_ratio_p2_over_2n": {
+          "den": 38586,
+          "num": 36481
+        },
+        "tightest_witness": {
+          "n": 19293,
+          "p": 191,
+          "p_sq": 36481,
+          "two_n": 38586
+        }
+      },
+      {
+        "k": 3,
+        "solution_count": 4,
+        "tightest_ratio_p2_over_2n": {
+          "den": 92004,
+          "num": 85849
+        },
+        "tightest_witness": {
+          "n": 46002,
+          "p": 293,
+          "p_sq": 85849,
+          "two_n": 92004
+        }
+      }
+    ]
+  },
+  "sha256": "6629482cf1d2025b93510420b6508089d1a55e34fef9e39571f97fff8008648e",
+  "summary": "Verified p^2 <= 2n for all large prime divisors p > 2k of certified solutions and 0 carries when 2n < p^2.",
+  "title": "Sqrt(2n) Smoothness Barrier Audit"
+}

@@ -1,0 +1,75 @@
+{
+  "certificate_id": "C01",
+  "payload": {
+    "exact_pair_checks": 720,
+    "max_n": 120,
+    "primes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13
+    ],
+    "samples": [
+      {
+        "n": 6,
+        "vp_map": {
+          "11": 1,
+          "13": 0,
+          "2": 2,
+          "3": 1,
+          "5": 0,
+          "7": 1
+        }
+      },
+      {
+        "n": 15,
+        "vp_map": {
+          "11": 0,
+          "13": 0,
+          "2": 4,
+          "3": 2,
+          "5": 1,
+          "7": 0
+        }
+      },
+      {
+        "n": 28,
+        "vp_map": {
+          "11": 1,
+          "13": 0,
+          "2": 3,
+          "3": 0,
+          "5": 1,
+          "7": 1
+        }
+      },
+      {
+        "n": 70,
+        "vp_map": {
+          "11": 1,
+          "13": 0,
+          "2": 3,
+          "3": 3,
+          "5": 2,
+          "7": 0
+        }
+      },
+      {
+        "n": 120,
+        "vp_map": {
+          "11": 2,
+          "13": 1,
+          "2": 4,
+          "3": 0,
+          "5": 2,
+          "7": 0
+        }
+      }
+    ]
+  },
+  "sha256": "3f4b34e55d5af2c83a6e43c90bc80a586ed24394f78bade2ec8be153ecbd4634",
+  "summary": "Verified exact equality v_p(C(2n,n)) = kummerCarries(p,n) and floor-carry identity across n=1..120.",
+  "title": "Kummer Carry Equivalence vs Exact Binomial Valuation"
+}

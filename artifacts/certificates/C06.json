@@ -1,0 +1,90 @@
+{
+  "certificate_id": "C06",
+  "payload": {
+    "first_10": [
+      1,
+      2,
+      6,
+      15,
+      20,
+      28,
+      42,
+      45,
+      66,
+      77
+    ],
+    "rows": [
+      {
+        "factors": {},
+        "n": 1
+      },
+      {
+        "factors": {
+          "2": 1
+        },
+        "n": 2
+      },
+      {
+        "factors": {
+          "2": 1,
+          "3": 1
+        },
+        "n": 6
+      },
+      {
+        "factors": {
+          "3": 1,
+          "5": 1
+        },
+        "n": 15
+      },
+      {
+        "factors": {
+          "2": 2,
+          "5": 1
+        },
+        "n": 20
+      },
+      {
+        "factors": {
+          "2": 2,
+          "7": 1
+        },
+        "n": 28
+      },
+      {
+        "factors": {
+          "2": 1,
+          "3": 1,
+          "7": 1
+        },
+        "n": 42
+      },
+      {
+        "factors": {
+          "3": 2,
+          "5": 1
+        },
+        "n": 45
+      },
+      {
+        "factors": {
+          "11": 1,
+          "2": 1,
+          "3": 1
+        },
+        "n": 66
+      },
+      {
+        "factors": {
+          "11": 1,
+          "7": 1
+        },
+        "n": 77
+      }
+    ]
+  },
+  "sha256": "4400eeb3d8398e3d5ddc595c92c13334344bdaf49e3e1233d1c34272d71288d7",
+  "summary": "Verified exact BigInt divisibility n | C(2n,n) for the first 10 solutions of k = 0.",
+  "title": "Ground Witness Table for k = 0"
+}

@@ -1,0 +1,151 @@
+{
+  "certificate_id": "C03",
+  "payload": {
+    "k_records": [
+      {
+        "crt_modulus": 4,
+        "k": 1,
+        "small_prime_checks": [
+          {
+            "L_exponent": 2,
+            "descFact_vp": 1,
+            "kummer_carries": 2,
+            "p": 2,
+            "slack": 1
+          }
+        ]
+      },
+      {
+        "crt_modulus": 36,
+        "k": 2,
+        "small_prime_checks": [
+          {
+            "L_exponent": 2,
+            "descFact_vp": 1,
+            "kummer_carries": 3,
+            "p": 2,
+            "slack": 2
+          },
+          {
+            "L_exponent": 2,
+            "descFact_vp": 1,
+            "kummer_carries": 2,
+            "p": 3,
+            "slack": 1
+          }
+        ]
+      },
+      {
+        "crt_modulus": 576,
+        "k": 3,
+        "small_prime_checks": [
+          {
+            "L_exponent": 6,
+            "descFact_vp": 3,
+            "kummer_carries": 7,
+            "p": 2,
+            "slack": 4
+          },
+          {
+            "L_exponent": 2,
+            "descFact_vp": 1,
+            "kummer_carries": 3,
+            "p": 3,
+            "slack": 2
+          }
+        ]
+      },
+      {
+        "crt_modulus": 14400,
+        "k": 4,
+        "small_prime_checks": [
+          {
+            "L_exponent": 6,
+            "descFact_vp": 3,
+            "kummer_carries": 9,
+            "p": 2,
+            "slack": 6
+          },
+          {
+            "L_exponent": 2,
+            "descFact_vp": 1,
+            "kummer_carries": 6,
+            "p": 3,
+            "slack": 5
+          },
+          {
+            "L_exponent": 2,
+            "descFact_vp": 1,
+            "kummer_carries": 4,
+            "p": 5,
+            "slack": 3
+          }
+        ]
+      },
+      {
+        "crt_modulus": 518400,
+        "k": 5,
+        "small_prime_checks": [
+          {
+            "L_exponent": 8,
+            "descFact_vp": 4,
+            "kummer_carries": 15,
+            "p": 2,
+            "slack": 11
+          },
+          {
+            "L_exponent": 4,
+            "descFact_vp": 2,
+            "kummer_carries": 7,
+            "p": 3,
+            "slack": 5
+          },
+          {
+            "L_exponent": 2,
+            "descFact_vp": 1,
+            "kummer_carries": 4,
+            "p": 5,
+            "slack": 3
+          }
+        ]
+      },
+      {
+        "crt_modulus": 25401600,
+        "k": 6,
+        "small_prime_checks": [
+          {
+            "L_exponent": 8,
+            "descFact_vp": 4,
+            "kummer_carries": 15,
+            "p": 2,
+            "slack": 11
+          },
+          {
+            "L_exponent": 4,
+            "descFact_vp": 2,
+            "kummer_carries": 11,
+            "p": 3,
+            "slack": 9
+          },
+          {
+            "L_exponent": 2,
+            "descFact_vp": 1,
+            "kummer_carries": 8,
+            "p": 5,
+            "slack": 7
+          },
+          {
+            "L_exponent": 2,
+            "descFact_vp": 1,
+            "kummer_carries": 6,
+            "p": 7,
+            "slack": 5
+          }
+        ]
+      }
+    ]
+  },
+  "sha256": "a1011d44af0490449c7fb8952465edb02372241069b70237dacb06203914d8a2",
+  "summary": "Verified p^L | n+1 forces v_p(descFact(n,k+1)) = v_p((k+1)!) < L <= v_p(C(2n,n)) for all k=1..6.",
+  "title": "Small-Prime CRT Carry Dominance Theorem"
+}

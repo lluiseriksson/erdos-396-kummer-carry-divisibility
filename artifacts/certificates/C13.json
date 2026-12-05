@@ -1,0 +1,66 @@
+{
+  "certificate_id": "C13",
+  "payload": {
+    "regimes": [
+      {
+        "B": 32,
+        "D": 2,
+        "M": 12,
+        "T": 12288,
+        "exclusion_upper_bound": 6152,
+        "guaranteed_survivor_margin": 6136,
+        "isqrt_MT": 384,
+        "k": 1,
+        "survivor_fraction": {
+          "den": 1536,
+          "num": 767
+        }
+      },
+      {
+        "B": 48,
+        "D": 2,
+        "M": 18,
+        "T": 41472,
+        "exclusion_upper_bound": 20748,
+        "guaranteed_survivor_margin": 20724,
+        "isqrt_MT": 864,
+        "k": 2,
+        "survivor_fraction": {
+          "den": 3456,
+          "num": 1727
+        }
+      },
+      {
+        "B": 64,
+        "D": 2,
+        "M": 24,
+        "T": 98304,
+        "exclusion_upper_bound": 49168,
+        "guaranteed_survivor_margin": 49136,
+        "isqrt_MT": 1536,
+        "k": 3,
+        "survivor_fraction": {
+          "den": 6144,
+          "num": 3071
+        }
+      },
+      {
+        "B": 80,
+        "D": 2,
+        "M": 30,
+        "T": 192000,
+        "exclusion_upper_bound": 96020,
+        "guaranteed_survivor_margin": 95980,
+        "isqrt_MT": 2400,
+        "k": 4,
+        "survivor_fraction": {
+          "den": 9600,
+          "num": 4799
+        }
+      }
+    ]
+  },
+  "sha256": "ddca4738c85654925b597189d71367c3c6b025b572c4874960388c5230a4201d",
+  "summary": "Verified constructive inequality D*(2*(k+1)*(T//B + isqrt(MT) + 1)) < T across k=1..4.",
+  "title": "Density-Balance Sieve Survivor Bound"
+}
